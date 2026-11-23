@@ -11,6 +11,9 @@
  *        (no fromRadius) still finds the terrain.
  *     4. Canopies: landing over a tree stops on its crown and you can walk across it; standing on
  *        a bush top you can step onto the next bush (but not onto one from the ground — case 2).
+ *     5. Canopy domes: from foliage, a neighbouring foliage top 2 layers higher is climbed
+ *        (CANOPY_STEP), not a wall that leaves you unable to move forward.
+ *     6. A blocked diagonal neighbour never pins you beside an open column (keepClear corners).
  *
  * Usage
  *   npm run check, or: node --import ./scripts/ts-resolve.mjs scripts/check-walker.ts
@@ -172,4 +175,47 @@ for (let v = 20; v < 380 && (crowns < 8 || bushHops < 8); v++)
         }
     }
 assert.ok(crowns >= 3 && bushHops >= 3, `too few canopy cases (crowns ${crowns}, bush tops ${bushHops})`);
-console.log({ cliffs, obstacles: counts, skyIslands: sky.length, crowns, bushHops });
+
+// 5. Canopies are domes: from foliage, a neighbouring foliage top 2 layers higher is a step
+//    (CANOPY_STEP), not a wall — the walker used to be boxed in uphill on every crown and bush.
+const footing = (u: number, v: number) => {
+    const t = grid.columnTop(0, u, v);
+    const b: any = BLOCK_BY_ID[grid.get(0, u, v, t)];
+    return b?.sway ? t : -1;
+};
+let domeSteps = 0;
+for (let v = 20; v < 380 && domeSteps < 10; v++)
+    for (let u = 20; u < 376 && domeSteps < 10; u++) {
+        const t = footing(u, v);
+        if (t < 0 || footing(u + 1, v) !== t + 2 || grid.columnTop(0, u, v) - grid.groundColumnTop(0, u, v) < 0) continue;
+        domeSteps++;
+        const c = new SphereController(colDir(u + 0.5, v + 0.5), grid);
+        c.snapToDir(colDir(u + 0.5, v + 0.5), grid, PLANET_RADIUS + t + 10);
+        let top = 0; // highest the feet got (it walks on past the step and may go down again)
+        walk(c, 0.6, 60, 0, () => (top = Math.max(top, c.groundRadius - 1.75 - PLANET_RADIUS)));
+        assert.ok(dirToFaceUV(c.dir, FACE_RES).u > u, `walled in on a canopy: couldn't step 2 up onto foliage (${u}, ${v})`);
+        assert.ok(top >= t + 1.5, `stepped across but didn't climb the dome (${u}, ${v}: feet ${top.toFixed(1)}, foliage top ${t + 3})`);
+    }
+assert.ok(domeSteps >= 5, `too few dome-step cases (${domeSteps})`);
+
+// 6. A blocked diagonal mustn't pin you: on a bush top, hugging the -u side and walking +v
+//    toward an open column with the (-1,+1) diagonal blocked. keepClear's old corner clamp
+//    pushed along the forward axis there, so you "couldn't move forward" on pink bushes.
+let edgeHugs = 0;
+for (let v = 20; v < 380 && edgeHugs < 8; v++)
+    for (let u = 20; u < 380 && edgeHugs < 8; u++) {
+        const t = grid.columnTop(0, u, v);
+        if (!isBush(u, v) || t !== grid.groundColumnTop(0, u, v)) continue;
+        const c: any = new SphereController(colDir(u + 0.15, v + 0.5), grid);
+        c.snapToDir(colDir(u + 0.15, v + 0.5), grid, PLANET_RADIUS + t + 5);
+        c.update(0, new THREE.Vector3(), false, grid); // settles onCanopy (blocked() depends on it)
+        if (c.blocked(grid, 0, u, v + 1) || !c.blocked(grid, 0, u - 1, v + 1) || c.blocked(grid, 0, u - 1, v)) continue;
+        edgeHugs++;
+        for (let i = 0; i < 30; i++) {
+            const w = tv.clone();
+            c.update(1 / 60, w.addScaledVector(c.dir, -w.dot(c.dir)).normalize(), false, grid);
+        }
+        assert.ok(dirToFaceUV(c.dir, FACE_RES).v > v, `pinned by a blocked diagonal on a bush top (${u}, ${v})`);
+    }
+assert.ok(edgeHugs >= 3, `too few edge-hug cases (${edgeHugs})`);
+console.log({ cliffs, obstacles: counts, skyIslands: sky.length, crowns, bushHops, domeSteps, edgeHugs });

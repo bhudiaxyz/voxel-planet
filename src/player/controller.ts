@@ -10,8 +10,10 @@
  *     `verticalVelocity`, `isGrounded`, `speed` (0..1 fraction of sprint speed, for camera bob).
  *   - update(): looks up the surface under `dir` (standR: grid.standTop from the feet down, so
  *     floating islands are walkable and you fall off their edges; leaves below the feet count as
- *     ground, so you can stand and walk on tree crowns and bush tops — `onCanopy` — while a
- *     canopy at body height stays walk-through), grounded when
+ *     ground, so you can stand and walk on tree crowns and bush tops — `onCanopy`, sticky across
+ *     a step — while a canopy at body height stays walk-through; on a canopy, foliage up to
+ *     CANOPY_STEP (2.1) higher is a step, taken as a small auto-hop, since crowns and bushes are
+ *     domes rising ~2 layers a column), grounded when
  *     the feet are within 0.05 of it; jump sets JUMP_VEL, otherwise GRAVITY pulls down. The eye
  *     is clamped to surface + EYE_HEIGHT.
  *   - Horizontal motion projects wishDir into the tangent plane and arcs `dir` by
@@ -27,7 +29,8 @@
  *     walk-through. A blocked destination reverts the move (`dir` restored, speed 0); a jump
  *     clears low obstacles.
  *   - Clearance: keepClear() then holds the eye CLEARANCE (0.3) from every blocked neighbour's
- *     face (4 sides, 4 corners, across cube seams), whatever the approach angle or frame rate,
+ *     face (4 sides; 4 corners kept radially from the corner point, so a blocked diagonal
+ *     never pins you beside an open column; across cube seams), whatever the angle or frame rate,
  *     so the camera's near plane (0.02, corners ~0.035) never clips a cliff, river bank or bush
  *     and you can't see through it. The old one-step-ahead probe let a 45° approach reach 0.001.
  *     snapToDir() applies it too.
@@ -69,6 +72,13 @@ const MAX_STEP = 1.1; // max terrain step-up in world units
 const CLEARANCE = 0.3;
 /** How far above a bush/cactus top the feet must be to move over it (drop or jump), units. */
 const STAND_CLEAR = 2.2;
+/**
+ * Step-up allowed from foliage onto foliage (units). Tree crowns and bush mounds are voxel
+ * domes that rise 2 layers a column toward the middle; with the terrain step (MAX_STEP 1.1,
+ * sized so 2-layer terraces need a jump) a walker on a canopy was walled in uphill and "couldn't
+ * move forward". Terrain steps keep MAX_STEP. Rises over MAX_STEP are taken as a small auto-hop.
+ */
+const CANOPY_STEP = 2.1;
 const _cn = new THREE.Vector3(),
     _ctu = new THREE.Vector3(),
     _ctv = new THREE.Vector3(),
@@ -118,8 +128,14 @@ export class SphereController {
         {
             // On vegetation? The block right under the feet is a leaf or bush (sway).
             const feetLayer = Math.floor(this.groundRadius - EYE_HEIGHT - PLANET_RADIUS + 0.01);
-            const under = grid.get(face, u, v, feetLayer - 1);
-            this.onCanopy = under !== 0 && !!BLOCK_BY_ID[under]?.sway;
+            const sway = (l: number) => {
+                const id = grid.get(face, u, v, l);
+                return id !== 0 && !!BLOCK_BY_ID[id]?.sway;
+            };
+            // Sticky across a step: having just stepped from foliage into a column whose foliage is
+            // at feet/body height (a dome's next, higher column), you are still on the canopy, so
+            // the CANOPY_STEP climb applies instead of sinking into the leaves.
+            this.onCanopy = sway(feetLayer - 1) || (this.onCanopy && (sway(feetLayer) || sway(feetLayer + 1)));
         }
         const surfaceR = this.standR(grid, face, u, v);
         const altitudeAboveSurface = this.groundRadius - EYE_HEIGHT - surfaceR;
@@ -137,10 +153,15 @@ export class SphereController {
 
         this.groundRadius += this.verticalVelocity * dt;
 
-        // Land on surface
-        if (this.groundRadius - EYE_HEIGHT < surfaceR) {
+        // Land on surface. A rise bigger than a terrain step (only reachable on a canopy, up to
+        // CANOPY_STEP) is taken as a quick hop rather than a camera snap of ~2 units.
+        const rise = surfaceR - (this.groundRadius - EYE_HEIGHT);
+        if (rise > MAX_STEP && this.verticalVelocity <= 0) {
+            this.verticalVelocity = Math.sqrt(2 * GRAVITY * (rise + 0.15));
+            this.isGrounded = false;
+        } else if (rise > 0 && this.verticalVelocity <= 0) {
             this.groundRadius = surfaceR + EYE_HEIGHT;
-            this.verticalVelocity = Math.max(0, this.verticalVelocity);
+            this.verticalVelocity = 0;
         }
 
         // Horizontal movement: arc step on sphere surface with terrain collision
@@ -175,14 +196,15 @@ export class SphereController {
     private standR(grid: SphereVoxelGrid, f: number, u: number, v: number): number {
         const feet = this.groundRadius - EYE_HEIGHT;
         // Leaves hold you only from above: those below the feet are ground, those at body
-        // height stay walk-through. On a canopy, a crown one layer up is a normal step.
+        // height stay walk-through. On a canopy, foliage up to CANOPY_STEP higher is a step
+        // (blocked() still limits non-foliage rises to MAX_STEP).
         const feetLayer = Math.floor(feet - PLANET_RADIUS + 0.01);
         const top = grid.standTop(
             f,
             u,
             v,
-            Math.floor(feet - PLANET_RADIUS + MAX_STEP),
-            feetLayer + (this.onCanopy ? 1 : 0),
+            Math.floor(feet - PLANET_RADIUS + (this.onCanopy ? CANOPY_STEP : MAX_STEP)),
+            feetLayer + (this.onCanopy ? 2 : 0),
         );
         return PLANET_RADIUS + (top < 0 ? 0 : top + 1);
     }
@@ -199,7 +221,10 @@ export class SphereController {
     private blocked(grid: SphereVoxelGrid, f: number, u: number, v: number): boolean {
         const feet = this.groundRadius - EYE_HEIGHT;
         const ground = this.standR(grid, f, u, v);
-        if (ground > feet + MAX_STEP) return true;
+        // What you'd stand on there. On a canopy, foliage up to CANOPY_STEP higher is walkable.
+        const top = BLOCK_BY_ID[grid.get(f, u, v, Math.round(ground - PLANET_RADIUS) - 1)];
+        const ontoFoliage = !!top?.sway;
+        if (ground > feet + (this.onCanopy && ontoFoliage ? CANOPY_STEP : MAX_STEP)) return true;
         // Voxel obstacles at body height (the feet layer and the one above) — where the feet
         // will be after stepping in: a step up lifts the body into whatever is over it.
         const fl = Math.floor(Math.max(feet, ground) - PLANET_RADIUS + 0.01);
@@ -213,10 +238,11 @@ export class SphereController {
         // A bush or cactus as the column's ground (groundColumnTop counts solid foliage as
         // ground): stepping out onto it — level with the feet or a terrace down — is walking
         // through it. Only clear when well above it (dropping from a ledge, mid-jump).
-        const top = BLOCK_BY_ID[grid.get(f, u, v, Math.round(ground - PLANET_RADIUS) - 1)];
         // On a canopy already, the next bush top is just more canopy: walk on across it.
         if (isBodyObstacle(top) && !(this.onCanopy && top?.sway) && feet - ground < STAND_CLEAR) return true;
-        // Sprite plants and rocks stand on this column's ground: blocking unless cleared.
+        // Sprite plants and rocks stand on this column's ground: blocking unless cleared. Not
+        // when the footing is foliage — clutter is on the ground beneath (rock spill marks).
+        if (ontoFoliage) return false;
         const clutter = clutterHeight(grid, f, u, v, this.obstacleAt);
         return clutter > 0 && feet - ground < clutter;
     }
@@ -263,18 +289,23 @@ export class SphereController {
         if (wW && x < c) x = c;
         if (wN && y > 1 - c) y = 1 - c;
         if (wS && y < c) y = c;
-        // Corners: a wall only diagonally — push out along the shallower axis.
+        // Corners: a wall only diagonally — its nearest point is the shared corner, so keep c
+        // from that point (push out radially). The old "shallower axis" clamp pinned the forward
+        // axis whenever you hugged a side, holding you still beside an open column ahead.
         for (const [du, dv] of [
             [1, 1],
             [1, -1],
             [-1, 1],
             [-1, -1],
         ]) {
-            const px = du > 0 ? x - (1 - c) : c - x; // > 0 = inside the corner's clearance on x
-            const py = dv > 0 ? y - (1 - c) : c - y;
-            if (px > 0 && py > 0 && wall(du, dv)) {
-                if (px < py) x = du > 0 ? 1 - c : c;
-                else y = dv > 0 ? 1 - c : c;
+            const dx = x - (du > 0 ? 1 : 0),
+                dy = y - (dv > 0 ? 1 : 0);
+            const d = Math.hypot(dx, dy);
+            if (d < c && wall(du, dv)) {
+                // Exactly on the corner: back off along the diagonal.
+                const k = d > 1e-6 ? c / d : 0;
+                x = d > 1e-6 ? (du > 0 ? 1 : 0) + dx * k : du > 0 ? 1 - c * Math.SQRT1_2 : c * Math.SQRT1_2;
+                y = d > 1e-6 ? (dv > 0 ? 1 : 0) + dy * k : dv > 0 ? 1 - c * Math.SQRT1_2 : c * Math.SQRT1_2;
             }
         }
         if (x === ox && y === oy) return;
