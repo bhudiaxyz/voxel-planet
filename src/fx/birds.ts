@@ -21,7 +21,7 @@
  *   Created by src/main.ts: createBirds(scene, tier.birdFlock, seed). Per frame:
  *   birds.update(dt, playerPos, viewFwd, night); dispose() on teardown.
  *
- * See also: clouds.ts, critters.ts; DESIGN.md "13. FX".
+ * See also: clouds.ts, critters.ts; CONTRIBUTING.md "13. FX".
  */
 import * as THREE from 'three';
 

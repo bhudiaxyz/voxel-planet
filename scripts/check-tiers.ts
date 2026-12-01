@@ -16,7 +16,7 @@
  *   Part of `npm run check`; alone: `node scripts/check-tiers.ts`. A failure names the device
  *   whose tier changed: the classifier regressed, or the table needs a deliberate update.
  *
- * See also: src/render/gpu-tier.ts; DESIGN.md "17. Checks and tooling".
+ * See also: src/render/gpu-tier.ts; CONTRIBUTING.md "17. Checks and tooling".
  */
 import assert from 'node:assert/strict';
 import { classifyGpu, type GpuProbe, type GpuTier } from '../src/render/gpu-tier.ts';

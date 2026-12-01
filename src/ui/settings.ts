@@ -30,7 +30,7 @@
  *   imports DEFAULTS. The HUD gear button opens it via hud.onSettingsClick.
  *
  * See also: hud.ts, pause.ts, src/render/lighting.ts (shadowCap, setShadowResolution);
- * DESIGN.md "16. Controls, UI and map".
+ * CONTRIBUTING.md "16. Controls, UI and map".
  */
 
 import { DEFAULT_SHADOW_RESOLUTION } from '../render/lighting';

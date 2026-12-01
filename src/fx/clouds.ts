@@ -26,7 +26,7 @@
  *   clouds.update(dt, playerPos, windDir); clouds.setColors(...); clouds.renderShadow(renderer)
  *   (before the post pass). `CLOUD_LAYER_H` is exported for the shadow projection.
  *
- * See also: birds.ts, src/render/postfx.ts (post pass); DESIGN.md "13. FX".
+ * See also: birds.ts, src/render/postfx.ts (post pass); CONTRIBUTING.md "13. FX".
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';

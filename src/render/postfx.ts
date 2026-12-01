@@ -63,7 +63,7 @@
  *   TIER_SETTINGS (aoTaps, crepuscularTaps, bloom, dof, edgeMask, cloudShadow, aaQuality).
  *
  * See also: render/sky.ts, render/lighting.ts, render/gpu-tier.ts, core/voxel.ts (EDGE_LAYER),
- * core/palette.ts (GRADE); DESIGN.md "10. Post-processing".
+ * core/palette.ts (GRADE); CONTRIBUTING.md "10. Post-processing".
  */
 
 import * as THREE from 'three';

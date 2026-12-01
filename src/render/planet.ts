@@ -13,7 +13,7 @@
  *   import { PLANET_RADIUS_DEFAULT } from '../render/planet' (ui/settings.ts). Keep it equal to
  *   PLANET_RADIUS in core/voxel.ts.
  *
- * See also: core/voxel.ts; DESIGN.md "2. Sphere grid".
+ * See also: core/voxel.ts; CONTRIBUTING.md "2. Sphere grid".
  */
 
 /** Default for the settings panel's planet-radius slider. Matches PLANET_RADIUS in core/voxel.ts. */

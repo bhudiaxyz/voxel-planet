@@ -27,7 +27,7 @@
  *   then resizeTo(w, h) and post.setSize(w, h). createPostFX reads renderer.getPixelRatio().
  *
  * See also: render/gpu-tier.ts (dprCap, maxMegapixels), render/postfx.ts, render/day-night.ts;
- * DESIGN.md "12. GPU tiering".
+ * CONTRIBUTING.md "12. GPU tiering".
  */
 import * as THREE from 'three';
 import { GRADE } from '../core/palette';

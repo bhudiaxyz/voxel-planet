@@ -19,7 +19,7 @@
  *   top/side/bottom -> vertex colour per face     tint -> pattern's second colour
  *   pattern/sway    -> aData.y bits               fringe/style flags -> aData.z
  * and the voxel fragment shader (FRAG_BODY) picks the surface function from
- * those. See "Shading flags" in DESIGN.md for the full encoding.
+ * those. See "Shading flags" in CONTRIBUTING.md for the full encoding.
  *
  * Usage
  *   import { BLOCKS, BLOCK_BY_ID, PATTERN, GROUND_MAT, registerBlock } from '../core/blocks';
@@ -39,7 +39,7 @@
  *     (all 8 PATTERN ids are taken; use a fringe flag range like GROUND_MAT).
  *
  * See also: core/palette.ts (themes, setVoxelPalette), core/voxel.ts (mesher and
- * shader), DESIGN.md "11. Palette system" and "6. Voxel material shader".
+ * shader), CONTRIBUTING.md "11. Palette system" and "6. Voxel material shader".
  */
 
 import * as THREE from 'three';

@@ -26,7 +26,7 @@
  *   currently unused outside this file. Keep world generation on makeRng, never Math.random,
  *   or a seed stops reproducing its world.
  *
- * See also: core/noise3.ts; DESIGN.md "1. Source layout" and "3. World assembly".
+ * See also: core/noise3.ts; CONTRIBUTING.md "1. Source layout" and "3. World assembly".
  */
 
 const _ON = 'bdgklmnrstvz',

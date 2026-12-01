@@ -15,7 +15,7 @@
  *   A failure means water stands above its bank (carving or fill level regressed), or rivers
  *   and lakes nearly vanished.
  *
- * See also: src/world/rivers.ts; DESIGN.md "17. Checks and tooling".
+ * See also: src/world/rivers.ts; CONTRIBUTING.md "17. Checks and tooling".
  */
 import assert from 'node:assert/strict';
 import { generateSphereTerrain } from '../src/world/terrain.ts';

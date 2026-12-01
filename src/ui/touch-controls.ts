@@ -23,7 +23,7 @@
  *   and calls update(droneActive, landing, flyActive) every frame. ui/pause.ts imports
  *   isTouchDevice to choose which bindings to list; destroy() removes all DOM and listeners.
  *
- * See also: pause.ts, src/render/fp-camera.ts; DESIGN.md "16. Controls, UI and map".
+ * See also: pause.ts, src/render/fp-camera.ts; CONTRIBUTING.md "16. Controls, UI and map".
  */
 import nipplejs from 'nipplejs';
 import type { FPCamera } from '../render/fp-camera';

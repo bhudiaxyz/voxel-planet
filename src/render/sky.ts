@@ -31,7 +31,7 @@
  *   includes SKY_FN_GLSL must also declare SKY_UNIFORMS_GLSL.
  *
  * See also: render/lighting.ts, render/postfx.ts, render/day-night.ts (writes the uniforms);
- * DESIGN.md "9. Sky and lighting".
+ * CONTRIBUTING.md "9. Sky and lighting".
  */
 import * as THREE from 'three';
 

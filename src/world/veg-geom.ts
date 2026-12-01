@@ -25,7 +25,7 @@
  *   (vegetation.ts's frame()) before calling box / boxYawed / root / tuft. Put a primitive here
  *   once a second file needs it; single-use helpers stay with their caller.
  *
- * See also: vegetation.ts, rocks.ts; DESIGN.md "7. Vegetation".
+ * See also: vegetation.ts, rocks.ts; CONTRIBUTING.md "7. Vegetation".
  */
 import * as THREE from 'three';
 import type { makeRng } from '../core/rng';

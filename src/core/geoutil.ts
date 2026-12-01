@@ -23,7 +23,7 @@
  *   (controller, dog, drone, fly), render/map.ts.
  *     const { face, u, v } = dirToFaceUV(dir, FACE_RES);
  *
- * See also: core/voxel.ts (SphereVoxelGrid, crossFaceUV); DESIGN.md "2. Sphere grid".
+ * See also: core/voxel.ts (SphereVoxelGrid, crossFaceUV); CONTRIBUTING.md "2. Sphere grid".
  */
 import * as THREE from 'three';
 

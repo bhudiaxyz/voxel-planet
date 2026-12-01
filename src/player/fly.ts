@@ -23,7 +23,7 @@
  *   `groundRadius` (PLANET_RADIUS + altitude) are read back for the dog and landing. Pause is
  *   input-only: wish and vertical input go to zero, the mode still updates.
  *
- * See also: drone.ts, controller.ts, src/render/fp-camera.ts; DESIGN.md "14. Player".
+ * See also: drone.ts, controller.ts, src/render/fp-camera.ts; CONTRIBUTING.md "14. Player".
  */
 import * as THREE from 'three';
 import { SphereVoxelGrid, PLANET_RADIUS, FACE_RES } from '../core/voxel';

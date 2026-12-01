@@ -63,7 +63,7 @@
  *   ?palette=<theme>, ?tier=<tier>, ?capture=1. Debug hooks: window.__fps and window.__game.
  *
  * See also: world/world.ts, render/postfx.ts, render/gpu-tier.ts, player/*.ts, ui/*.ts;
- * DESIGN.md "3. World assembly", "11. Palette system", "12. GPU tiering", "14. Player".
+ * CONTRIBUTING.md "3. World assembly", "11. Palette system", "12. GPU tiering", "14. Player".
  */
 import * as THREE from 'three';
 import { createRenderer } from './render/renderer';

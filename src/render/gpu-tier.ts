@@ -36,7 +36,7 @@
  *   with TIER_SETTINGS[tier]. Add a field to TierSettings and all five entries together.
  *
  * See also: render/renderer.ts, render/lighting.ts, render/postfx.ts, scripts/check-tiers.ts;
- * DESIGN.md "12. GPU tiering".
+ * CONTRIBUTING.md "12. GPU tiering".
  */
 
 export type GpuTier = 'high' | 'mobile-high' | 'mid' | 'low' | 'very-low';

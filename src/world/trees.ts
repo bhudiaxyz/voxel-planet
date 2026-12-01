@@ -32,7 +32,7 @@
  *   and type Zone. rivers.ts: SNOW (snowmelt sources). Import this module before anything that
  *   needs these blocks' ids.
  *
- * See also: terrain.ts, plants.ts, core/blocks.ts, rocks.ts; DESIGN.md "4. Terrain generation"
+ * See also: terrain.ts, plants.ts, core/blocks.ts, rocks.ts; CONTRIBUTING.md "4. Terrain generation"
  * (Altitude-zoned trees, Leaf roles).
  */
 import * as THREE from 'three';

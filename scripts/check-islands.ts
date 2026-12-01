@@ -15,7 +15,7 @@
  *   A failure means islands leak into ground queries (or too few islands were generated).
  *
  * See also: src/world/landmarks.ts, src/core/voxel.ts (groundColumnTop);
- * DESIGN.md "17. Checks and tooling".
+ * CONTRIBUTING.md "17. Checks and tooling".
  */
 import assert from 'node:assert/strict';
 import { generateSphereTerrain } from '../src/world/terrain.ts';

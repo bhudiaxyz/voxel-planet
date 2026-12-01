@@ -37,7 +37,7 @@
  *   Options: maxUp (default 2), maxDown (4), seaLayer (11), maxNodes (20000), obstacleAt
  *   (rock/log map, default none), jumpClear (jumpable clutter height, default 0 = no jumping).
  *
- * See also: dog.ts, walk-rules.ts, scripts/check-dog-path.ts; DESIGN.md "15. Dog".
+ * See also: dog.ts, walk-rules.ts, scripts/check-dog-path.ts; CONTRIBUTING.md "15. Dog".
  */
 import { SphereVoxelGrid, FACE_RES, crossFaceUV, FN, FTU, FTV } from '../core/voxel';
 import { BLOCK_BY_ID } from '../core/blocks';

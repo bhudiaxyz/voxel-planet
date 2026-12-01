@@ -50,7 +50,7 @@
  *   cycle and atmosphere (w.material.uniforms). w.planetUnis exposes the uniforms.
  *
  * See also: distance-maps.ts (SHORE_GLSL, bakeShoreMap), world.ts, core/palette.ts (WATER, SKY,
- * LIGHT); DESIGN.md "8. Water".
+ * LIGHT); CONTRIBUTING.md "8. Water".
  */
 
 import * as THREE from 'three';

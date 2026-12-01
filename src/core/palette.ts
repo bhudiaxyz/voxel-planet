@@ -33,7 +33,7 @@
  *   rebuilds terrain meshes and the far field, since block colours are baked into vertices.
  *   Changing a palette without that refresh only affects things that read the objects per frame.
  *
- * See also: core/blocks.ts (block library), main.ts; DESIGN.md "11. Palette system".
+ * See also: core/blocks.ts (block library), main.ts; CONTRIBUTING.md "11. Palette system".
  */
 
 import * as THREE from 'three';

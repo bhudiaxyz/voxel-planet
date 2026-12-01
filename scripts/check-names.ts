@@ -15,7 +15,7 @@
  *   Part of `npm run check`; alone: `node --import ./scripts/ts-resolve.mjs scripts/check-names.ts`.
  *   A failure means a new landmark kind lacks a pool, or a pool has duplicates or too few names.
  *
- * See also: src/core/names.ts, src/world/landmarks.ts; DESIGN.md "17. Checks and tooling".
+ * See also: src/core/names.ts, src/world/landmarks.ts; CONTRIBUTING.md "17. Checks and tooling".
  */
 import assert from 'node:assert/strict';
 import { generateSphereTerrain } from '../src/world/terrain.ts';

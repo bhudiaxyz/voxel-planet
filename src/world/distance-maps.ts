@@ -41,7 +41,7 @@
  *   Bake after generation: the grid must not change afterwards.
  *
  * See also: rivers.ts, terrain.ts, vegetation.ts, water.ts, world.ts, core/geoutil.ts;
- * DESIGN.md "7. Vegetation" and "8. Water" (shore-distance atlas).
+ * CONTRIBUTING.md "7. Vegetation" and "8. Water" (shore-distance atlas).
  */
 import * as THREE from 'three';
 import { SphereVoxelGrid, FACE_RES } from '../core/voxel';

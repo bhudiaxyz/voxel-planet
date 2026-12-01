@@ -16,7 +16,7 @@
  *   shader changed: update this mirror to match. Otherwise a failure means the sky would tilt
  *   or the horizon drift as the player moves around the planet.
  *
- * See also: src/render/sky.ts; DESIGN.md "17. Checks and tooling".
+ * See also: src/render/sky.ts; CONTRIBUTING.md "17. Checks and tooling".
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

@@ -29,7 +29,7 @@
  *   drives the touch methods; player and drone code read getWishSphere, getJumpEdge,
  *   isKeyDown and the drain* methods.
  *
- * See also: player/ (controller, drone), ui/touch-controls.ts; DESIGN.md "14. Player" and
+ * See also: player/ (controller, drone), ui/touch-controls.ts; CONTRIBUTING.md "14. Player" and
  * "16. Controls, UI and map".
  */
 import * as THREE from 'three';

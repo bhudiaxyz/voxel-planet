@@ -33,7 +33,7 @@
  *   dog.update(dt, playerDir, viewFwd). `toggleSit()` (X key / touch button) and `sitting`
  *   control the sit pose; dispose() removes the mesh and frees geometry and materials.
  *
- * See also: path.ts (router), walk-rules.ts, src/ui/touch-controls.ts; DESIGN.md "15. Dog".
+ * See also: path.ts (router), walk-rules.ts, src/ui/touch-controls.ts; CONTRIBUTING.md "15. Dog".
  */
 import * as THREE from 'three';
 import { SphereVoxelGrid, PLANET_RADIUS, FACE_RES } from '../core/voxel';

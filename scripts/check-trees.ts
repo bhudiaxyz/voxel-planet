@@ -16,7 +16,7 @@
  *   A failure means tree generation regressed (too sparse, or a species or bark style lost).
  *
  * See also: src/world/trees.ts, src/world/vegetation.ts, src/core/blocks.ts;
- * DESIGN.md "17. Checks and tooling".
+ * CONTRIBUTING.md "17. Checks and tooling".
  */
 import { generateSphereTerrain } from '../src/world/terrain.ts';
 import { BLOCK_BY_ID, PATTERN } from '../src/core/blocks.ts';

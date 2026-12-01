@@ -27,7 +27,7 @@
  *   block def (core/blocks.ts) → mesher bakes per-vertex flags (aData, colours)
  *   → FRAG_BODY decodes the flags → one pat*() function → shared lighting.
  * The flag encoding is documented once, at the mesher's `target.quad(...)` call
- * and in DESIGN.md ("Shading flags").
+ * and in CONTRIBUTING.md ("Shading flags").
  *
  * Why baked AO matters: it is the single biggest reason the world reads as a
  * handcrafted diorama rather than a pile of cubes. Contact shadows in every
@@ -54,7 +54,7 @@
  *   Shader edits: bump the customProgramCacheKey version in makeVoxelMaterial.
  *
  * See also: core/blocks.ts (block definitions), core/geoutil.ts (face bases),
- * world/vegetation.ts (the ChunkListener), DESIGN.md sections 2, 5 and 6.
+ * world/vegetation.ts (the ChunkListener), CONTRIBUTING.md sections 2, 5 and 6.
  */
 
 import * as THREE from 'three';

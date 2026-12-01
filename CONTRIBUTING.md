@@ -135,7 +135,7 @@ src/
     locations.ts              Locations panel: teleport to landmarks and sky islands
 ```
 
-**File headers.** Every source file opens with a JSDoc block in the same shape: a one-line purpose, then *Purpose*, *Operations* (how it works, invariants, ordering), *Usage* (exports, callers, an example) and *See also* (related files and the DESIGN.md section). When you change what a file does, update its header in the same edit.
+**File headers.** Every source file opens with a JSDoc block in the same shape: a one-line purpose, then *Purpose*, *Operations* (how it works, invariants, ordering), *Usage* (exports, callers, an example) and *See also* (related files and the CONTRIBUTING.md section). When you change what a file does, update its header in the same edit.
 
 **File order.** Every `.ts` file is laid out top to bottom as: imports (including `export ... from`), then constants, classes, types and top-level statements in their original order, then private functions, then exported functions. Only imports and function declarations were moved to get there; both are hoisted, so the order changes nothing at runtime. Constants, classes and statements keep their relative order because they are not hoisted, and because `registerBlock` assigns block ids in module-load order. Related constants sit together without blank lines between them.
 

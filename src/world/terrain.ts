@@ -35,7 +35,7 @@
  *   Called by world.ts (buildSphereWorld). Deterministic for a seed; all seeded Noise3/RNG
  *   streams are derived from `seed`.
  *
- * See also: trees.ts, plants.ts, rivers.ts, distance-maps.ts, world.ts; DESIGN.md "4. Terrain
+ * See also: trees.ts, plants.ts, rivers.ts, distance-maps.ts, world.ts; CONTRIBUTING.md "4. Terrain
  * generation" and "4a. Fresh water".
  */
 import * as THREE from 'three';

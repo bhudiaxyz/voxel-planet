@@ -14,7 +14,7 @@
  *   Part of `npm run check`; alone: `node scripts/check-controls.ts`. A failure means movement
  *   keys or the stick no longer match the view (D moves left, W moves sideways, ...).
  *
- * See also: src/render/fp-camera.ts (tangentBasis); DESIGN.md "17. Checks and tooling".
+ * See also: src/render/fp-camera.ts (tangentBasis); CONTRIBUTING.md "17. Checks and tooling".
  */
 import assert from 'node:assert/strict';
 import * as THREE from 'three';

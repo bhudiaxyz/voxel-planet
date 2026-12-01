@@ -47,7 +47,7 @@
  *     controller.update(dt, fpCam.getWish(...), jumpEdge, world.grid, sprint);
  *
  * See also: fly.ts, drone.ts, src/render/fp-camera.ts, core/voxel.ts (standTop),
- * world/vegetation.ts (obstacleAt), scripts/check-walker.ts; DESIGN.md "14. Player".
+ * world/vegetation.ts (obstacleAt), scripts/check-walker.ts; CONTRIBUTING.md "14. Player".
  */
 import * as THREE from 'three';
 import { SphereVoxelGrid, PLANET_RADIUS, FACE_RES, crossFaceUV } from '../core/voxel';

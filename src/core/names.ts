@@ -18,7 +18,7 @@
  *   Imported only by world/landmarks.ts (buildSphereLandmarks). A kind with no entry here gets
  *   an empty deck and falls back to the pool key as its name, so add a pool when adding a kind.
  *
- * See also: world/landmarks.ts, ui/locations.ts; DESIGN.md "Landmarks (`world/landmarks.ts`)".
+ * See also: world/landmarks.ts, ui/locations.ts; CONTRIBUTING.md "Landmarks (`world/landmarks.ts`)".
  */
 
 export const LANDMARK_NAMES_BY_KIND: Readonly<Record<string, readonly string[]>> = {

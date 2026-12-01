@@ -46,7 +46,7 @@
  *   Draws the sprite plants (drawPlant) from their marker blocks in plants.ts (PLANT), alongside
  *   the other non-voxel ground cover here (grass, flowers, reed clumps, lilies, vines, logs).
  *
- * See also: veg-geom.ts, rocks.ts, plants.ts, distance-maps.ts, terrain.ts, world.ts; DESIGN.md
+ * See also: veg-geom.ts, rocks.ts, plants.ts, distance-maps.ts, terrain.ts, world.ts; CONTRIBUTING.md
  * "7. Vegetation".
  */
 import * as THREE from 'three';

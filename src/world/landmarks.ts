@@ -30,7 +30,7 @@
  *   it overwrites trees and plants) and before meshing. LandmarkRecord / LANDMARK_COLOR are used
  *   by render/map.ts and ui/locations.ts.
  *
- * See also: world.ts, core/blocks.ts, core/names.ts, render/map.ts; DESIGN.md "3. World
+ * See also: world.ts, core/blocks.ts, core/names.ts, render/map.ts; CONTRIBUTING.md "3. World
  * assembly".
  */
 import * as THREE from 'three';

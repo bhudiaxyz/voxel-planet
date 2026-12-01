@@ -30,7 +30,7 @@
  *   Called per column from vegetation.ts (scatterGroundDetail / scatterColumn). Drawing needs the
  *   caller to have set veg-geom's tangent frame (_up, _ta, _tb) for the column first.
  *
- * See also: vegetation.ts, veg-geom.ts, trees.ts (Zone, zoneOf, weightedPick); DESIGN.md
+ * See also: vegetation.ts, veg-geom.ts, trees.ts (Zone, zoneOf, weightedPick); CONTRIBUTING.md
  * "7. Vegetation" (Rocks).
  */
 import * as THREE from 'three';

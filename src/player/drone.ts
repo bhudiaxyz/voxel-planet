@@ -26,7 +26,7 @@
  *   `altitude`. Pause is input-only by design: the paused FPCamera yields zero input, but the
  *   drone keeps cruising and updating.
  *
- * See also: fly.ts, controller.ts, src/ui/hud.ts; DESIGN.md "14. Player".
+ * See also: fly.ts, controller.ts, src/ui/hud.ts; CONTRIBUTING.md "14. Player".
  */
 import * as THREE from 'three';
 import { SphereVoxelGrid, PLANET_RADIUS, FACE_RES, SHELL_DEPTH } from '../core/voxel';

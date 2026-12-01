@@ -34,7 +34,7 @@ npm install
 npm run dev        # http://localhost:5161/voxel-planet
 ```
 
-Architecture and all technical detail are in [DESIGN.md](DESIGN.md).
+Architecture and all technical detail are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Controls
 

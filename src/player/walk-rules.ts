@@ -23,7 +23,7 @@
  *   body obstacle, or that has any clutter, is not walkable (the dog doesn't jump).
  *
  * See also: player/controller.ts, player/path.ts, world/plants.ts (obstacleH),
- * world/vegetation.ts (obstacleAt); DESIGN.md "14. Player" and "15. Dog".
+ * world/vegetation.ts (obstacleAt); CONTRIBUTING.md "14. Player" and "15. Dog".
  */
 import { SphereVoxelGrid } from '../core/voxel';
 import { BLOCK_BY_ID, PATTERN, type BlockDef } from '../core/blocks';

@@ -21,7 +21,7 @@
  *   Part of `npm run check`; alone: `node --import ./scripts/ts-resolve.mjs scripts/check-dog-path.ts`.
  *   A failure means the dog would walk through obstacles or fail to find a reachable route.
  *
- * See also: src/player/path.ts, src/player/dog.ts; DESIGN.md "15. Dog", "17. Checks and tooling".
+ * See also: src/player/path.ts, src/player/dog.ts; CONTRIBUTING.md "15. Dog", "17. Checks and tooling".
  */
 import assert from 'node:assert/strict';
 import { SphereVoxelGrid } from '../src/core/voxel.ts';

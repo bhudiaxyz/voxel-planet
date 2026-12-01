@@ -20,7 +20,7 @@
  *   hide, show }: G and the touch panels button call toggle(); on touch devices it starts hidden.
  *
  * See also: src/world/landmarks.ts (LandmarkRecord, LANDMARK_COLOR), hud.ts;
- * DESIGN.md "16. Controls, UI and map".
+ * CONTRIBUTING.md "16. Controls, UI and map".
  */
 import type { LandmarkRecord } from '../world/landmarks';
 import { LANDMARK_COLOR } from '../world/landmarks';

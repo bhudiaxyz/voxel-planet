@@ -31,7 +31,7 @@
  *   Zone from trees.ts. Kept out of vegetation.ts on purpose: generation places plants, so it
  *   must not depend on the render module.
  *
- * See also: terrain.ts, trees.ts, vegetation.ts, core/blocks.ts; DESIGN.md "4. Terrain
+ * See also: terrain.ts, trees.ts, vegetation.ts, core/blocks.ts; CONTRIBUTING.md "4. Terrain
  * generation" (Ground cover as plants, Cacti, Dead trunks).
  */
 import * as THREE from 'three';

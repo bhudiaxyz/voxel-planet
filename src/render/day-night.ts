@@ -38,7 +38,7 @@
  *   are used by main.ts and ui/hud.ts / ui/settings.ts (time-of-day control).
  *
  * See also: render/lighting.ts (Atmosphere, followTarget), render/sky.ts (the uniforms written
- * here), render/renderer.ts (shadowMap.autoUpdate per tier); DESIGN.md "9. Sky and lighting".
+ * here), render/renderer.ts (shadowMap.autoUpdate per tier); CONTRIBUTING.md "9. Sky and lighting".
  */
 import * as THREE from 'three';
 

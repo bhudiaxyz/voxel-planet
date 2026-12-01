@@ -11,6 +11,6 @@
  * Usage
  *   Picked up automatically by tsc through the project include; nothing imports it.
  *
- * See also: tsconfig.json; DESIGN.md "17. Checks and tooling".
+ * See also: tsconfig.json; CONTRIBUTING.md "17. Checks and tooling".
  */
 declare module '*.js';

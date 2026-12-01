@@ -25,7 +25,7 @@
  *   open and sphereMap.rebake() after a palette change (setVoxelPalette). dispose() removes the
  *   tooltip element. SEA_LAYER must match world/terrain.ts and world/landmarks.ts.
  *
- * See also: world/landmarks.ts, core/geoutil.ts (dirToFaceUV), core/palette.ts; DESIGN.md
+ * See also: world/landmarks.ts, core/geoutil.ts (dirToFaceUV), core/palette.ts; CONTRIBUTING.md
  * "16. Controls, UI and map".
  */
 import * as THREE from 'three';

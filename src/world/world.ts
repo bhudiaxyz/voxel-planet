@@ -26,7 +26,7 @@
  *   const world = await buildSphereWorld(seed, scene, onProgress, { streamRadius, grassDensity,
  *   groundDetail, shoreFoam, edges, buildBudgetMs, tier }); called once from main.ts.
  *
- * See also: terrain.ts, landmarks.ts, vegetation.ts, water.ts; DESIGN.md "3. World assembly".
+ * See also: terrain.ts, landmarks.ts, vegetation.ts, water.ts; CONTRIBUTING.md "3. World assembly".
  */
 
 import * as THREE from 'three';

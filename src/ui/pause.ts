@@ -19,7 +19,7 @@
  *   { el, open, toggle }; the touch pause button calls toggle().
  *
  * See also: settings.ts, touch-controls.ts, src/render/fp-camera.ts;
- * DESIGN.md "16. Controls, UI and map".
+ * CONTRIBUTING.md "16. Controls, UI and map".
  */
 
 import { isTouchDevice } from './touch-controls';

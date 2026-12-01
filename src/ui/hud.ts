@@ -21,7 +21,7 @@
  *   hud.showSettingsBtn() once the world is ready, hud.onSettingsClick(cb) to open settings,
  *   hud.announce(name) and hud.toggle().
  *
- * See also: settings.ts, pause.ts, locations.ts; DESIGN.md "16. Controls, UI and map".
+ * See also: settings.ts, pause.ts, locations.ts; CONTRIBUTING.md "16. Controls, UI and map".
  */
 
 import type { DayNight } from '../render/day-night';

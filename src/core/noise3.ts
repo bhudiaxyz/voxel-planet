@@ -23,7 +23,7 @@
  *     const noise = new Noise3(seed);  noise.fbm(wx * f, wy * f, wz * f, octaves, 2.0, 0.5);
  *   For cheap value noise (vegetation, shaders) see makeNoise2D/makeNoise3D in rng.ts.
  *
- * See also: core/rng.ts, world/terrain.ts; DESIGN.md "Elevation" under "4. Terrain generation".
+ * See also: core/rng.ts, world/terrain.ts; CONTRIBUTING.md "Elevation" under "4. Terrain generation".
  */
 const fade = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;

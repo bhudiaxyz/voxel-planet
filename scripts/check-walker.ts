@@ -20,7 +20,7 @@
  *   A failure names the case (angle/frame rate, obstacle kind, island) that broke.
  *
  * See also: src/player/controller.ts (blocked, keepClear, standR, snapToDir), src/player/walk-rules.ts;
- * DESIGN.md "14. Player".
+ * CONTRIBUTING.md "14. Player".
  */
 import assert from 'node:assert/strict';
 import * as THREE from 'three';

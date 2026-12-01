@@ -47,7 +47,7 @@
  *   chunk patch is in place.
  *
  * See also: render/sky.ts, render/day-night.ts, render/postfx.ts, render/gpu-tier.ts;
- * DESIGN.md "9. Sky and lighting".
+ * CONTRIBUTING.md "9. Sky and lighting".
  */
 
 import * as THREE from 'three';

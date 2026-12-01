@@ -21,7 +21,7 @@
  *   Per frame: particles.update(dt, camera); `planetUnisList` exposes every layer's uniforms for
  *   the planet-radius update; call recolorPetals() after a palette change (setVoxelPalette).
  *
- * See also: critters.ts, src/core/palette.ts; DESIGN.md "13. FX".
+ * See also: critters.ts, src/core/palette.ts; CONTRIBUTING.md "13. FX".
  */
 
 import * as THREE from 'three';

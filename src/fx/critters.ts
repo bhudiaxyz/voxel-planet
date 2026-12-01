@@ -30,7 +30,7 @@
  *   Per frame: critters.update(dt, playerPos, night, pixelRatio); dispose() on teardown.
  *   count <= 0 returns a no-op.
  *
- * See also: birds.ts, src/core/palette.ts (PETAL_COLORS); DESIGN.md "13. FX".
+ * See also: birds.ts, src/core/palette.ts (PETAL_COLORS); CONTRIBUTING.md "13. FX".
  */
 import * as THREE from 'three';
 import { PETAL_COLORS } from '../core/palette';
